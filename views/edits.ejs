@@ -1,0 +1,82 @@
+<%- include("./partials/Header.ejs") %>
+
+<div class="container-fluid mt-5">
+  <div class="row justify-content-center">
+
+    <div class="col-lg-7 col-md-9">
+      <div class="card shadow-lg border-0 rounded-4">
+
+        <!-- HEADER -->
+        <div class="card-header bg-warning text-dark text-center rounded-top-4">
+          <h4 class="mb-0 fw-bold">✏️ Update Book Details</h4>
+        </div>
+
+        <!-- BODY -->
+        <div class="card-body p-4">
+
+          <form action="" method="post">
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Book Title</label>
+                <input
+                  type="text"
+                  class="form-control rounded-pill"
+                  name="title"
+                  value="<%= book.title %>"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Book Author</label>
+                <input
+                  type="text"
+                  class="form-control rounded-pill"
+                  name="author"
+                  value="<%= book.author %>"
+                />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Price (INR)</label>
+              <input
+                type="text"
+                class="form-control rounded-pill"
+                name="price"
+                value="<%= book.price %>"
+              />
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Description</label>
+              <input
+                type="text"
+                class="form-control rounded-pill"
+                name="description"
+                value="<%= book.description %>"
+              />
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="d-flex justify-content-center gap-3">
+              <button type="submit" class="btn btn-success px-4 rounded-pill">
+                💾 Update
+              </button>
+
+              <a href="/" class="btn btn-outline-danger px-4 rounded-pill">
+                ❌ Cancel
+              </a>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<%- include("./partials/Footer.ejs") %>

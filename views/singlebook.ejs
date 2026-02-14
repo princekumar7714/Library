@@ -1,0 +1,64 @@
+<%- include("./partials/Header.ejs") %>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <!-- CARD -->
+      <div class="card shadow-lg border-0 rounded-4">
+        
+        <!-- HEADER -->
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+          <h3 class="mb-0 fw-semibold">
+            📘 Book Details
+          </h3>
+        </div>
+
+        <!-- BODY -->
+        <div class="card-body p-4">
+          <table class="table table-borderless align-middle">
+            <tbody>
+              <tr>
+                <th class="text-secondary w-25">Title</th>
+                <td class="fw-semibold text-dark">
+                  <%= book.title %>
+                </td>
+              </tr>
+
+              <tr>
+                <th class="text-secondary">Author</th>
+                <td><%= book.author %></td>
+              </tr>
+
+              <tr>
+                <th class="text-secondary">Price</th>
+                <td>
+                  <span class="badge bg-success fs-6">
+                    ₹ <%= book.price %>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <th class="text-secondary">Description</th>
+                <td class="text-muted">
+                  <%= book.description %>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="card-footer bg-light text-center rounded-bottom-4">
+          <a href="/" class="btn btn-outline-primary px-4 rounded-pill">
+            ⬅ Back to Books
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("./partials/Footer.ejs") %>

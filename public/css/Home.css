@@ -1,0 +1,131 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* background-color: aquamarine; */
+}
+.table-scroll {
+  max-height: 350px;   /* vertical scroll */
+  overflow-y: auto;
+  overflow-x: auto;   /* horizontal scroll if needed */
+}
+
+  body {
+    background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .card-box {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  h2.alert {
+    border-radius: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* FORM */
+  .form-control {
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+  }
+
+  .form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+    border-color: #198754;
+  }
+
+  button.btn-success {
+    border-radius: 25px;
+    padding: 10px 28px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  button.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(25, 135, 84, 0.4);
+  }
+
+  /* TABLE */
+  .table-scroll {
+    max-height: 420px;
+    overflow-y: auto;
+    border-radius: 14px;
+  }
+
+  table {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #0dcaf0;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  tbody tr {
+    transition: all 0.25s ease;
+  }
+
+  tbody tr:hover {
+    background-color: #f1f7ff;
+    transform: scale(1.01);
+  }
+
+  tbody td {
+    vertical-align: middle;
+  }
+
+  /* LINKS */
+  table a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #0d6efd;
+  }
+
+  table a:hover {
+    text-decoration: underline;
+  }
+
+  /* ACTION ICONS */
+  td .fa-pen-to-square,
+  td .fa-trash {
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  td .fa-pen-to-square:hover {
+    transform: scale(1.2);
+    color: #157347;
+  }
+
+  td .fa-trash:hover {
+    transform: scale(1.2);
+    color: #bb2d3b;
+  }
+
+  caption {
+    caption-side: bottom;
+    padding-top: 12px;
+    font-weight: 600;
+    color: #555;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .table-scroll {
+      max-height: 300px;
+    }
+  }

@@ -1,0 +1,120 @@
+<%- include('./partials/Header.ejs') %>
+
+<div class="container-fluid mt-4">
+  <div class="row g-4">
+
+    <!-- ADD BOOK FORM -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-success text-white text-center rounded-top-4">
+          <h4 class="mb-0">➕ Add New Book</h4>
+        </div>
+
+        <div class="card-body p-4">
+          <form action="/" method="post">
+
+            <div class="row mb-3">
+              <div class="col-6">
+                <label class="form-label fw-semibold">Book Title</label>
+                <input type="text" class="form-control rounded-pill" name="title" />
+              </div>
+
+              <div class="col-6">
+                <label class="form-label fw-semibold">Author</label>
+                <input type="text" class="form-control rounded-pill" name="author" />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Price (INR)</label>
+              <input type="text" class="form-control rounded-pill" name="price" />
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Description</label>
+              <input type="text" class="form-control rounded-pill" name="description" />
+            </div>
+
+            <div class="text-center">
+              <button class="btn btn-success px-5 rounded-pill">
+                Submit
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK LIST -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-info text-white text-center rounded-top-4">
+          <h4 class="mb-0">📚 All Books Records</h4>
+        </div>
+
+        <div class="card-body p-0">
+          <div class="table-responsive table-scroll">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light sticky-top">
+                <tr class="text-center">
+                  <th>#</th>
+                  <th>Title</th>
+                  <th>Author</th>
+                  <th>Price</th>
+                  <th>Description</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <% books.forEach((book, id) => { %>
+                  <tr>
+                    <td class="text-center fw-semibold"><%= id + 1 %></td>
+
+                    <td>
+                      <a href="/<%= book.id %>" class="fw-semibold text-decoration-none text-primary">
+                        <%= book.title.toUpperCase() %>
+                      </a>
+                    </td>
+
+                    <td><%= book.author %></td>
+
+                    <td>
+                      <span class="badge bg-success">
+                        ₹ <%= book.price %>
+                      </span>
+                    </td>
+
+                    <td class="text-muted">
+                      <%= book.description.slice(0, 12) %>...
+                    </td>
+
+                    <td class="text-center">
+                      <a href="/edit/<%= book.id %>" class="me-2">
+                        <i class="fa-solid fa-pen-to-square text-success"></i>
+                      </a>
+
+                      <a href="/deletebooks/<%= book.id %>">
+                        <i class="fa-solid fa-trash text-danger"></i>
+                      </a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-footer text-center bg-light">
+          <span class="fw-semibold">
+            Total Books: <%= books.length %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<%- include('./partials/Footer.ejs') %>
